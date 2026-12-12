@@ -1,43 +1,62 @@
-
-// One object of this class holds one player's data.
-// Week 1 could only keep a single String. A class lets us keep many players.
 public class Player {
+    protected String name;
+    protected int playerNumber;
+    protected int score;
+    protected int xp;
+    protected int level;
 
-    // private means only this class can touch these variables directly.
-    // Other classes must use the getters and setters. That is encapsulation.
-    private String name;
-    private int playerNumber;
-
-    // This runs when main says: new Player("Anna", 1)
-    // It copies those two values into this object's fields.
     public Player(String name, int playerNumber) {
-        // "this.name" is the field above. "name" is the value passed in.
-        // Same word, so "this" tells Java which one is the object's field.
         this.name = name;
         this.playerNumber = playerNumber;
+        this.score = 0;
+        this.xp = 0;
+        this.level = 1;
     }
 
-    // Getter: lets main read the name without touching the private field.
     public String getName() {
         return name;
-    }
-
-    // Setter: lets main change the name later. Required this week even if we do not use it yet.
-    public void setName(String name) {
-        this.name = name;
     }
 
     public int getPlayerNumber() {
         return playerNumber;
     }
 
-    public void setPlayerNumber(int playerNumber) {
-        this.playerNumber = playerNumber;
+    public int getScore() {
+        return score;
     }
 
-    // Java calls this automatically when we print a Player.
-    // Without it, the print would look like Player@5e2de80c instead of a name.
+    public int getXp() {
+        return xp;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    // Add score and XP, then check for level up
+    public void gainXP(int amount) {
+        xp += amount;
+        score += amount / 2;   // score is roughly half the XP earned
+
+        // Level up every 20 XP
+        while (xp >= level * 20) {
+            level++;
+            System.out.println(name + " leveled up! Now level " + level);
+        }
+    }
+
+    // Basic action that subclasses can change
+    public void performAction() {
+        System.out.println(name + " focuses on the game.");
+        gainXP(5);
+    }
+
+    public void announce() {
+        System.out.println(name + " says: Let's play Bingo!");
+    }
+
     public String toString() {
-        return "Player #" + playerNumber + ": " + name;
+        return "Player #" + playerNumber + ": " + name 
+             + " | Level " + level + " | XP " + xp + " | Score " + score;
     }
 }
